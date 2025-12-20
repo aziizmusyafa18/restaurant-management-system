@@ -40,7 +40,7 @@ class MenuController extends Controller
 
         Menu::create($validated);
 
-        return redirect()->route('menus.index')
+        return redirect()->route('admin.menus.index')
             ->with('success', 'Menu berhasil ditambahkan!');
     }
 
@@ -77,7 +77,7 @@ class MenuController extends Controller
 
         $menu->update($validated);
 
-        return redirect()->route('menus.index')
+        return redirect()->route('admin.menus.index')
             ->with('success', 'Menu berhasil diperbarui!');
     }
 
@@ -89,7 +89,7 @@ class MenuController extends Controller
 
         $menu->delete();
 
-        return redirect()->route('menus.index')
+        return redirect()->route('admin.menus.index')
             ->with('success', 'Menu berhasil dihapus!');
     }
 }

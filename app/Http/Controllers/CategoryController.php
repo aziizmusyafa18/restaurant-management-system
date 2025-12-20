@@ -20,18 +20,22 @@ class CategoryController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string|max:500',
-            'is_active' => 'boolean',
-        ]);
+        try {
+            $validated = $request->validate([
+                'name' => 'required|string|max:255',
+                'description' => 'nullable|string|max:500',
+            ]);
 
-        $validated['is_active'] = $request->has('is_active');
+            $validated['is_active'] = $request->has('is_active') ? 1 : 0;
 
-        Category::create($validated);
+            Category::create($validated);
 
-        return redirect()->route('categories.index')
-            ->with('success', 'Kategori berhasil ditambahkan!');
+            return redirect()->route('admin.categories.index')
+                ->with('success', 'Kategori berhasil ditambahkan!');
+        } catch (\Exception $e) {
+            return back()->withInput()
+                ->with('error', 'Gagal menambahkan kategori: ' . $e->getMessage());
+        }
     }
 
     public function show(Category $category)
@@ -57,7 +61,7 @@ class CategoryController extends Controller
 
         $category->update($validated);
 
-        return redirect()->route('categories.index')
+        return redirect()->route('admin.categories.index')
             ->with('success', 'Kategori berhasil diperbarui!');
     }
 
@@ -65,7 +69,7 @@ class CategoryController extends Controller
     {
         $category->delete();
 
-        return redirect()->route('categories.index')
+        return redirect()->route('admin.categories.index')
             ->with('success', 'Kategori berhasil dihapus!');
     }
 }

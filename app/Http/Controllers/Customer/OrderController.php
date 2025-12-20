@@ -23,10 +23,17 @@ class OrderController extends Controller
 
         $cartItems = [];
         $subtotal = 0;
+        $unavailableItems = [];
 
         foreach ($cart as $id => $item) {
             $menu = Menu::find($id);
             if ($menu) {
+                // Check if menu is still available
+                if (!$menu->is_available) {
+                    $unavailableItems[] = $menu->name;
+                    continue;
+                }
+
                 $cartItems[] = [
                     'menu' => $menu,
                     'quantity' => $item['quantity'],
@@ -37,10 +44,26 @@ class OrderController extends Controller
             }
         }
 
+        // If there are unavailable items, notify user
+        if (!empty($unavailableItems)) {
+            $message = 'Beberapa menu tidak tersedia: ' . implode(', ', $unavailableItems);
+            session()->flash('warning', $message);
+        }
+
+        // If cart is empty after filtering unavailable items
+        if (empty($cartItems)) {
+            return redirect()->route('customer.home')->with('error', 'Semua menu di keranjang tidak tersedia!');
+        }
+
         $tax = $subtotal * 0.10;
         $total = $subtotal + $tax;
 
         $tables = Table::where('status', 'available')->get();
+
+        // Check if there are available tables
+        if ($tables->isEmpty()) {
+            return redirect()->route('customer.menu')->with('error', 'Maaf, saat ini tidak ada meja yang tersedia. Silakan coba lagi nanti.');
+        }
 
         return view('customer.checkout', compact('cartItems', 'subtotal', 'tax', 'total', 'tables'));
     }
@@ -51,13 +74,19 @@ class OrderController extends Controller
             'table_id' => 'required|exists:tables,id',
             'customer_name' => 'required|string|max:255',
             'customer_phone' => 'nullable|string|max:20',
-            'notes' => 'nullable|string',
+            'notes' => 'nullable|string|max:500',
         ]);
 
         $cart = Session::get('cart', []);
 
         if (empty($cart)) {
             return redirect()->route('customer.home')->with('error', 'Keranjang Anda kosong!');
+        }
+
+        // Validate table is available
+        $table = Table::findOrFail($validated['table_id']);
+        if ($table->status !== 'available') {
+            return back()->with('error', 'Maaf, meja yang Anda pilih sudah tidak tersedia. Silakan pilih meja lain.')->withInput();
         }
 
         DB::beginTransaction();
@@ -69,8 +98,16 @@ class OrderController extends Controller
                 'status' => 'pending',
             ]);
 
+            $hasValidItems = false;
+
             foreach ($cart as $id => $item) {
-                $menu = Menu::findOrFail($id);
+                $menu = Menu::find($id);
+
+                // Skip if menu not found or not available
+                if (!$menu || !$menu->is_available) {
+                    continue;
+                }
+
                 OrderItem::create([
                     'order_id' => $order->id,
                     'menu_id' => $id,
@@ -78,11 +115,20 @@ class OrderController extends Controller
                     'price' => $menu->price,
                     'notes' => $item['notes'] ?? null,
                 ]);
+
+                $hasValidItems = true;
+            }
+
+            // If no valid items, rollback
+            if (!$hasValidItems) {
+                DB::rollBack();
+                return back()->with('error', 'Tidak ada menu yang tersedia dari keranjang Anda. Silakan pesan ulang.');
             }
 
             $order->calculateTotal();
 
-            Table::findOrFail($validated['table_id'])->update(['status' => 'occupied']);
+            // Update table status to occupied
+            $table->update(['status' => 'occupied']);
 
             Session::forget('cart');
 
@@ -92,7 +138,7 @@ class OrderController extends Controller
                 ->with('success', 'Pesanan berhasil dibuat!');
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage())->withInput();
         }
     }
 

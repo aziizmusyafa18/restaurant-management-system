@@ -28,7 +28,7 @@ class TableController extends Controller
 
         Table::create($validated);
 
-        return redirect()->route('tables.index')
+        return redirect()->route('admin.tables.index')
             ->with('success', 'Meja berhasil ditambahkan!');
     }
 
@@ -52,7 +52,7 @@ class TableController extends Controller
 
         $table->update($validated);
 
-        return redirect()->route('tables.index')
+        return redirect()->route('admin.tables.index')
             ->with('success', 'Meja berhasil diperbarui!');
     }
 
@@ -60,7 +60,7 @@ class TableController extends Controller
     {
         $table->delete();
 
-        return redirect()->route('tables.index')
+        return redirect()->route('admin.tables.index')
             ->with('success', 'Meja berhasil dihapus!');
     }
 }

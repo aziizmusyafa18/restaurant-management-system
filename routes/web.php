@@ -1,17 +1,24 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\TableController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\Customer\HomeController as CustomerHomeController;
 use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Customer\CartController;
 use Illuminate\Support\Facades\Route;
 
-// Customer Routes
+// Authentication Routes
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Customer Routes (Public - No Authentication Required)
 Route::prefix('customer')->name('customer.')->group(function () {
     Route::get('/', [CustomerHomeController::class, 'home'])->name('home');
     Route::get('/menu', [CustomerHomeController::class, 'menu'])->name('menu');
@@ -31,15 +38,26 @@ Route::prefix('customer')->name('customer.')->group(function () {
     Route::get('/track/{orderNumber}', [CustomerOrderController::class, 'track'])->name('track');
 });
 
-// Admin Routes
-Route::prefix('admin')->name('admin.')->group(function () {
+// Admin Routes (Requires Authentication & Role)
+Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::resource('categories', CategoryController::class);
-    Route::resource('menus', MenuController::class);
-    Route::resource('tables', TableController::class);
-    Route::resource('orders', OrderController::class);
-    Route::resource('payments', PaymentController::class);
+    // Admin & Kasir can access all these routes
+    Route::middleware(['role:admin,kasir'])->group(function () {
+        Route::resource('categories', CategoryController::class);
+        Route::resource('menus', MenuController::class);
+        Route::resource('tables', TableController::class);
+        Route::resource('orders', OrderController::class);
+        Route::get('orders/{order}/print', [OrderController::class, 'print'])->name('orders.print');
+        Route::resource('payments', PaymentController::class);
+
+        // Reports Routes
+        Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('reports/orders/pdf', [ReportController::class, 'exportOrdersPDF'])->name('reports.orders.pdf');
+        Route::get('reports/orders/csv', [ReportController::class, 'exportOrdersCSV'])->name('reports.orders.csv');
+        Route::get('reports/payments/pdf', [ReportController::class, 'exportPaymentsPDF'])->name('reports.payments.pdf');
+        Route::get('reports/payments/csv', [ReportController::class, 'exportPaymentsCSV'])->name('reports.payments.csv');
+    });
 });
 
 // Redirect root to customer

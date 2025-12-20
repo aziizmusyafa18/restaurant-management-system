@@ -9,6 +9,9 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span><i class="bi bi-receipt me-2"></i>Detail Pesanan</span>
                 <div>
+                    <a href="{{ route('admin.orders.print', $order) }}" class="btn btn-primary btn-sm" target="_blank">
+                        <i class="bi bi-printer me-1"></i>Print
+                    </a>
                     @if(!$order->payment && $order->status !== 'cancelled')
                         <a href="{{ route('payments.create', ['order' => $order->id]) }}" class="btn btn-success btn-sm">
                             <i class="bi bi-credit-card me-1"></i>Proses Pembayaran

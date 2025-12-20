@@ -66,7 +66,7 @@ class OrderController extends Controller
 
             DB::commit();
 
-            return redirect()->route('orders.show', $order)
+            return redirect()->route('admin.orders.show', $order)
                 ->with('success', 'Pesanan berhasil dibuat!');
         } catch (\Exception $e) {
             DB::rollBack();
@@ -78,6 +78,12 @@ class OrderController extends Controller
     {
         $order->load(['table', 'orderItems.menu.category', 'payment']);
         return view('orders.show', compact('order'));
+    }
+
+    public function print(Order $order)
+    {
+        $order->load(['table', 'orderItems.menu.category', 'payment']);
+        return view('orders.print', compact('order'));
     }
 
     public function edit(Order $order)
@@ -100,7 +106,7 @@ class OrderController extends Controller
             $order->table->update(['status' => 'available']);
         }
 
-        return redirect()->route('orders.show', $order)
+        return redirect()->route('admin.orders.show', $order)
             ->with('success', 'Status pesanan berhasil diperbarui!');
     }
 
@@ -109,7 +115,7 @@ class OrderController extends Controller
         $order->table->update(['status' => 'available']);
         $order->delete();
 
-        return redirect()->route('orders.index')
+        return redirect()->route('admin.orders.index')
             ->with('success', 'Pesanan berhasil dihapus!');
     }
 }

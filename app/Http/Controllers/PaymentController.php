@@ -58,7 +58,7 @@ class PaymentController extends Controller
     {
         $payment->delete();
 
-        return redirect()->route('payments.index')
+        return redirect()->route('admin.payments.index')
             ->with('success', 'Pembayaran berhasil dihapus!');
     }
 }

@@ -11,16 +11,32 @@ class CartController extends Controller
 {
     public function add(Request $request)
     {
+        $validated = $request->validate([
+            'menu_id' => 'required|exists:menus,id',
+            'quantity' => 'nullable|integer|min:1|max:100',
+            'notes' => 'nullable|string|max:255'
+        ]);
+
         $menu = Menu::findOrFail($request->menu_id);
+
+        // Validasi menu tersedia
+        if (!$menu->is_available) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Menu tidak tersedia saat ini'
+            ], 400);
+        }
+
+        $quantity = $validated['quantity'] ?? 1;
 
         $cart = Session::get('cart', []);
 
         if (isset($cart[$menu->id])) {
-            $cart[$menu->id]['quantity'] += $request->quantity ?? 1;
+            $cart[$menu->id]['quantity'] += $quantity;
         } else {
             $cart[$menu->id] = [
-                'quantity' => $request->quantity ?? 1,
-                'notes' => $request->notes ?? ''
+                'quantity' => $quantity,
+                'notes' => $validated['notes'] ?? ''
             ];
         }
 
@@ -35,12 +51,17 @@ class CartController extends Controller
 
     public function update(Request $request, $id)
     {
+        $validated = $request->validate([
+            'quantity' => 'required|integer|min:1|max:100',
+            'notes' => 'nullable|string|max:255'
+        ]);
+
         $cart = Session::get('cart', []);
 
         if (isset($cart[$id])) {
-            $cart[$id]['quantity'] = $request->quantity;
+            $cart[$id]['quantity'] = $validated['quantity'];
             if ($request->has('notes')) {
-                $cart[$id]['notes'] = $request->notes;
+                $cart[$id]['notes'] = $validated['notes'];
             }
             Session::put('cart', $cart);
 

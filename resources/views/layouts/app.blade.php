@@ -204,6 +204,22 @@
                     <i class="bi bi-grid-3x3"></i> Meja
                 </a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}" href="{{ route('admin.reports.index') }}">
+                    <i class="bi bi-file-earmark-text"></i> Laporan
+                </a>
+            </li>
+
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 1rem 0.75rem;">
+
+            <li class="nav-item">
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="nav-link text-start w-100 border-0 bg-transparent">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </form>
+            </li>
         </ul>
     </nav>
 
@@ -213,8 +229,28 @@
             <div>
                 <h5 class="mb-0">@yield('title', 'Dashboard')</h5>
             </div>
-            <div>
+            <div class="d-flex align-items-center gap-3">
                 <span class="text-muted"><i class="bi bi-clock"></i> {{ now()->format('d M Y, H:i') }}</span>
+                @auth
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle"></i> {{ auth()->user()->name }}
+                        <span class="badge bg-primary">{{ ucfirst(auth()->user()->role) }}</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li><h6 class="dropdown-header">{{ auth()->user()->email }}</h6></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="dropdown-item text-danger">
+                                    <i class="bi bi-box-arrow-right me-2"></i>Logout
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+                @endauth
             </div>
         </div>
 
