@@ -1,59 +1,375 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Manajemen Restoran RODHENA
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web manajemen restoran yang komprehensif dengan sistem pemesanan customer, kasir, dan administrasi lengkap.
 
-## About Laravel
+## 📋 Daftar Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 🍽️ Fitur Customer
+- **Landing Page Modern**
+  - Hero section dengan animasi
+  - Tampilan kategori menu
+  - Informasi tentang restoran
+  - Galeri foto
+  - Section testimoni
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Menu Ordering**
+  - Browse menu berdasarkan kategori
+  - Filter dan pencarian menu
+  - Detail menu dengan gambar
+  - Keranjang belanja (cart)
+  - Input nomor meja manual
+  - Pilihan metode pembayaran (Cash, Card, E-Wallet, Bank Transfer)
+  - Validasi ketersediaan meja otomatis
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Order Tracking**
+  - Status pesanan real-time
+  - Riwayat pesanan
+  - Detail order lengkap
 
-## Learning Laravel
+### 💰 Fitur Kasir
+- **Dashboard Kasir**
+  - Statistik pesanan hari ini
+  - Daftar pesanan menunggu pembayaran
+  - Pembayaran terbaru
+  - Real-time update pesanan baru
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **Sistem Pembayaran**
+  - Konfirmasi detail pesanan
+  - Kalkulator pembayaran otomatis
+  - Input uang dibayar
+  - Perhitungan kembalian otomatis
+  - Tombol shortcut nominal (50k, 100k, 200k, 500k, Uang Pas)
+  - Validasi uang kurang/pas/lebih
+  - Catatan pembayaran
+  - Print struk pembayaran
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Manajemen Pesanan**
+  - Lihat daftar semua pesanan
+  - Filter pesanan berdasarkan status
+  - Detail pesanan lengkap
+  - Proses pembayaran
+  - Real-time notification pesanan baru (suara & browser notification)
 
-## Laravel Sponsors
+- **Laporan**
+  - Laporan penjualan harian
+  - Export laporan ke Excel/PDF
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 👨‍💼 Fitur Admin
+- **Dashboard Admin**
+  - Statistik kategori, menu, meja, pesanan
+  - Chart pendapatan 7 hari terakhir
+  - Pesanan terbaru
+  - Pembayaran terbaru
+  - Real-time update dengan notifikasi
 
-### Premium Partners
+- **Manajemen Kategori**
+  - CRUD kategori menu
+  - Deskripsi kategori
+  - Status aktif/non-aktif
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- **Manajemen Menu**
+  - CRUD menu makanan/minuman
+  - Upload gambar menu
+  - Set harga dan kategori
+  - Status ketersediaan
+  - Deskripsi menu
 
-## Contributing
+- **Manajemen Meja**
+  - CRUD meja restoran
+  - Set kapasitas meja
+  - Status meja (Available/Occupied)
+  - QR Code per meja
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- **Manajemen User**
+  - CRUD user (Admin & Kasir)
+  - Set role dan permissions
+  - Validasi email domain
+  - Password management
 
-## Code of Conduct
+- **Manajemen Pesanan**
+  - Lihat semua pesanan
+  - Filter berdasarkan status & tanggal
+  - Detail pesanan
+  - Update status pesanan
+  - Cancel pesanan
+  - Real-time monitoring
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- **Laporan & Analitik**
+  - Laporan penjualan harian/bulanan/tahunan
+  - Filter berdasarkan tanggal
+  - Statistik top menu
+  - Export laporan (Excel & PDF)
+  - Chart visualisasi pendapatan
 
-## Security Vulnerabilities
+### 🔐 Fitur Autentikasi & Otorisasi
+- Login multi-role (Admin, Kasir, Customer)
+- Registrasi customer
+- Role-based access control (RBAC)
+- Validasi email domain untuk staff
+- Session management
+- Logout
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 🧾 Fitur Print & Export
+- **Print Struk Pembayaran**
+  - Format thermal printer (80mm)
+  - Detail pesanan lengkap
+  - Info pembayaran (uang dibayar & kembalian)
+  - QR Code (optional)
+  - Timestamp
 
-## License
+- **Export Laporan**
+  - Excel (.xlsx)
+  - PDF
+  - Filter custom date range
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 🔔 Fitur Real-time
+- Auto-refresh pesanan baru di dashboard
+- Browser notification pesanan masuk
+- Sound notification
+- Live indicator status
+- Ajax polling setiap 10 detik
+
+## 🛠️ Teknologi yang Digunakan
+
+### Backend
+- **Framework:** Laravel 11.x
+- **PHP:** 8.2+
+- **Database:** MySQL 8.0
+- **ORM:** Eloquent
+- **Authentication:** Laravel Breeze
+- **Validation:** Laravel Form Request
+
+### Frontend
+- **Template Engine:** Blade
+- **CSS Framework:** Bootstrap 5.3
+- **Icons:** Bootstrap Icons
+- **JavaScript:** Vanilla JS + jQuery
+- **Charts:** Chart.js
+- **Real-time:** Ajax Polling
+
+### Libraries & Packages
+- **Export Excel:** Maatwebsite/Laravel-Excel
+- **PDF Generator:** DomPDF / Laravel-DomPDF
+- **Image Processing:** Intervention Image (optional)
+- **QR Code:** Simple QR Code
+
+### Development Tools
+- **Dependency Manager:** Composer & NPM
+- **Version Control:** Git
+- **Code Editor:** VS Code / PHPStorm
+- **Database Tool:** phpMyAdmin / MySQL Workbench
+- **API Testing:** Postman (optional)
+
+### Deployment
+- **Web Server:** Apache / Nginx
+- **Process Manager:** PHP-FPM
+- **Environment:** Linux / Windows
+- **Hosting:** VPS / Shared Hosting
+
+## 📦 Instalasi
+
+### Prasyarat
+- PHP >= 8.2
+- Composer
+- MySQL >= 8.0
+- Node.js & NPM (untuk compile assets)
+- Web Server (Apache/Nginx)
+
+### Langkah Instalasi
+
+1. **Clone Repository**
+```bash
+git clone <repository-url>
+cd manajemen-restoran
+```
+
+2. **Install Dependencies**
+```bash
+composer install
+npm install
+```
+
+3. **Setup Environment**
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+4. **Konfigurasi Database**
+Edit file `.env` dan sesuaikan dengan database Anda:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=manajemen_restoran
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+5. **Migrasi Database**
+```bash
+php artisan migrate
+```
+
+6. **Seed Data Default**
+```bash
+php artisan db:seed --class=DefaultUsersSeeder
+```
+
+7. **Storage Link**
+```bash
+php artisan storage:link
+```
+
+8. **Compile Assets**
+```bash
+npm run dev
+# atau untuk production
+npm run build
+```
+
+9. **Jalankan Server**
+```bash
+php artisan serve
+```
+
+Akses aplikasi di: `http://localhost:8000`
+
+## 👤 Default Users
+
+Setelah menjalankan seeder, Anda dapat login dengan:
+
+**Admin:**
+- Email: `admin@rodhena.com`
+- Password: `password`
+
+**Kasir:**
+- Email: `kasir@rodhena.com`
+- Password: `password`
+
+**Customer:**
+- Registrasi sendiri melalui halaman customer
+
+## 📱 Struktur Aplikasi
+
+```
+manajemen-restoran/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Customer/
+│   │   │   │   └── OrderController.php
+│   │   │   ├── CategoryController.php
+│   │   │   ├── DashboardController.php
+│   │   │   ├── KasirDashboardController.php
+│   │   │   ├── MenuController.php
+│   │   │   ├── OrderController.php
+│   │   │   ├── PaymentController.php
+│   │   │   ├── ReportController.php
+│   │   │   ├── TableController.php
+│   │   │   └── UserController.php
+│   │   └── Middleware/
+│   ├── Models/
+│   │   ├── Category.php
+│   │   ├── Menu.php
+│   │   ├── Order.php
+│   │   ├── OrderItem.php
+│   │   ├── Payment.php
+│   │   ├── Table.php
+│   │   └── User.php
+│   └── ...
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── resources/
+│   └── views/
+│       ├── auth/
+│       ├── categories/
+│       ├── customer/
+│       ├── kasir/
+│       ├── layouts/
+│       ├── menus/
+│       ├── orders/
+│       ├── payments/
+│       ├── reports/
+│       ├── tables/
+│       └── users/
+├── routes/
+│   └── web.php
+└── public/
+    ├── images/
+    └── ...
+```
+
+## 🔒 Role & Permissions
+
+### Admin
+- Full access ke semua fitur
+- Manage kategori, menu, meja
+- Manage users
+- Lihat semua laporan
+- Manage pesanan
+
+### Kasir
+- Dashboard kasir
+- Proses pembayaran
+- Lihat pesanan
+- Lihat laporan (read-only)
+
+### Customer
+- Browse menu
+- Buat pesanan
+- Track pesanan sendiri
+- Lihat riwayat pesanan
+
+## 🎨 Fitur UI/UX
+
+- **Responsive Design** - Mobile, tablet, dan desktop friendly
+- **Modern Interface** - Clean dan intuitive
+- **Dark Sidebar** - Professional look untuk admin panel
+- **Animated Elements** - Smooth transitions dan effects
+- **Color-coded Status** - Visual indicators yang jelas
+- **Real-time Updates** - Auto-refresh tanpa reload page
+- **Toast Notifications** - Feedback untuk setiap action
+- **Loading States** - Spinner dan skeleton screens
+- **Print-friendly** - Optimized untuk print struk
+
+## 📊 Database Schema
+
+### Tables
+- `users` - Data user (admin, kasir, customer)
+- `categories` - Kategori menu
+- `menus` - Daftar menu makanan/minuman
+- `tables` - Data meja restoran
+- `orders` - Data pesanan
+- `order_items` - Detail item pesanan
+- `payments` - Data pembayaran
+- `password_reset_tokens` - Token reset password
+- `sessions` - Session management
+
+## 🚀 Fitur Yang Akan Datang
+
+- [ ] Integrasi payment gateway (Midtrans, Xendit)
+- [ ] Mobile app (Flutter/React Native)
+- [ ] WhatsApp notification
+- [ ] Email notification
+- [ ] Booking/reservation system
+- [ ] Loyalty program & membership
+- [ ] Kitchen display system (KDS)
+- [ ] Multi-branch support
+- [ ] Inventory management
+- [ ] Employee management & attendance
+- [ ] Customer feedback & rating
+- [ ] Promo & discount management
+
+## 📝 License
+
+Aplikasi ini dibuat untuk keperluan pendidikan dan komersial.
+
+## 👨‍💻 Developer
+
+Dikembangkan dengan ❤️ menggunakan Laravel & Bootstrap
+
+---
+
+**RODHENA** - Sistem Manajemen Restoran Modern
