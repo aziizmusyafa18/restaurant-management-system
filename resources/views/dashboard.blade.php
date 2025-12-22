@@ -44,13 +44,18 @@
     <div class="col-lg-8">
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-receipt me-2"></i>Pesanan Terbaru</span>
+                <span>
+                    <i class="bi bi-receipt me-2"></i>Pesanan Terbaru
+                    <span class="badge bg-success ms-2" id="dashboardRealtimeIndicator">
+                        <i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i> Live
+                    </span>
+                </span>
                 <a href="{{ route('admin.orders.index') }}" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
             </div>
-            <div class="card-body">
+            <div class="card-body" id="recentOrdersContainer">
                 @if($recentOrders->count() > 0)
                     <div class="table-responsive">
-                        <table class="table table-hover table-sm">
+                        <table class="table table-hover table-sm" id="recentOrdersTable">
                             <thead>
                                 <tr>
                                     <th>No. Order</th>
@@ -62,7 +67,7 @@
                             </thead>
                             <tbody>
                                 @foreach($recentOrders as $order)
-                                    <tr onclick="window.location='{{ route('admin.orders.show', $order) }}'" style="cursor: pointer;">
+                                    <tr onclick="window.location='{{ route('admin.orders.show', $order) }}'" style="cursor: pointer;" data-order-id="{{ $order->id }}">
                                         <td><strong>{{ $order->order_number }}</strong></td>
                                         <td><span class="badge bg-info">{{ $order->table->table_number }}</span></td>
                                         <td>{{ $order->orderItems->count() }} item</td>
@@ -222,4 +227,41 @@ new Chart(ctx, {
 });
 </script>
 @endif
+
+<script>
+// Real-time dashboard updates
+let lastDashboardOrderId = {{ $recentOrders->first()->id ?? 0 }};
+
+function fetchDashboardOrders() {
+    fetch('{{ route("admin.orders.index") }}?ajax=1&last_id=' + lastDashboardOrderId, {
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+            'Accept': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.newOrders && data.newOrders.length > 0) {
+            // Update last order ID
+            lastDashboardOrderId = data.newOrders[0].id;
+
+            // Reload page to update stats and orders
+            location.reload();
+        }
+
+        // Update indicator
+        document.getElementById('dashboardRealtimeIndicator').classList.remove('bg-danger');
+        document.getElementById('dashboardRealtimeIndicator').classList.add('bg-success');
+    })
+    .catch(error => {
+        console.error('Error fetching dashboard orders:', error);
+        document.getElementById('dashboardRealtimeIndicator').classList.remove('bg-success');
+        document.getElementById('dashboardRealtimeIndicator').classList.add('bg-danger');
+    });
+}
+
+// Poll every 10 seconds for dashboard
+setInterval(fetchDashboardOrders, 10000);
+setTimeout(fetchDashboardOrders, 10000);
+</script>
 @endsection

@@ -613,7 +613,7 @@
     <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
         <div class="container">
             <a class="navbar-brand" href="{{ route('customer.home') }}">
-                <i class="bi bi-shop"></i> RestoApp
+                <i class="bi bi-shop"></i> RODHENA
             </a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -679,7 +679,7 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="footer-widget">
                         <h3 class="footer-title">
-                            <i class="bi bi-shop"></i> RestoApp
+                            <i class="bi bi-shop"></i> PT RODHENA
                         </h3>
                         <p class="footer-text">
                             Restoran terbaik dengan cita rasa autentik dan pelayanan terbaik sejak 2010.
@@ -734,7 +734,7 @@
                         <ul class="footer-contact">
                             <li>
                                 <i class="bi bi-geo-alt-fill"></i>
-                                <span>Jl. Kuliner No. 123, Jakarta Selatan</span>
+                                <span>PP HM AL MAHRUSIYAH III</span>
                             </li>
                             <li>
                                 <i class="bi bi-telephone-fill"></i>
@@ -742,7 +742,7 @@
                             </li>
                             <li>
                                 <i class="bi bi-envelope-fill"></i>
-                                <span>info@restoapp.com</span>
+                                <span>info@rodhena.com</span>
                             </li>
                             <li>
                                 <i class="bi bi-clock-fill"></i>
@@ -759,7 +759,7 @@
                 <div class="row align-items-center">
                     <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
                         <p class="copyright-text">
-                            &copy; 2024 <strong>RestoApp</strong>. All Rights Reserved.
+                            &copy; 2024 <strong>RODHENA</strong>. All Rights Reserved.
                         </p>
                     </div>
                     <div class="col-md-6 text-center text-md-end">

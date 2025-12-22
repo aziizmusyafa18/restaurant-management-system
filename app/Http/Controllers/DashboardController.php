@@ -13,6 +13,13 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        // Redirect kasir to their own dashboard
+        if (auth()->user()->role === 'kasir') {
+            return redirect()->route('kasir.dashboard');
+        }
+
+        // Admin dashboard
+
         $totalCategories = Category::count();
         $totalMenus = Menu::count();
         $totalTables = Table::count();

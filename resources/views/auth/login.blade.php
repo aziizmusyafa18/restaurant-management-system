@@ -266,11 +266,6 @@
                 </button>
             </form>
 
-            <div class="credentials-info">
-                <h6><i class="bi bi-info-circle me-1"></i>Kredensial Default:</h6>
-                <p class="mb-1"><strong>Admin:</strong> <code>admin@resto.com</code> / <code>password</code></p>
-                <p class="mb-0"><strong>Kasir:</strong> <code>kasir@resto.com</code> / <code>password</code></p>
-            </div>
 
             <div class="back-link">
                 <a href="{{ route('customer.home') }}">

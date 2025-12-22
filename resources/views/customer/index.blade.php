@@ -6,7 +6,7 @@
 <!-- Hero Section -->
 <div class="text-center mb-5 hero-section">
     <div class="hero-content">
-        <h1 class="display-3 fw-bold mb-3 animate-fade-in">Selamat Datang di RestoApp</h1>
+        <h1 class="display-3 fw-bold mb-3 animate-fade-in">Selamat Datang di RodhenaApp</h1>
         <p class="lead mb-4 animate-fade-in-delay">Nikmati pengalaman kuliner terbaik dengan menu pilihan yang menggugah selera</p>
         <div class="d-inline-flex gap-2 animate-fade-in-delay-2">
             <span class="badge hero-badge">

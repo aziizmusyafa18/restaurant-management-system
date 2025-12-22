@@ -12,6 +12,8 @@ class Payment extends Model
         'payment_number',
         'payment_method',
         'amount',
+        'paid_amount',
+        'change_amount',
         'status',
         'paid_at',
         'notes',
@@ -19,6 +21,8 @@ class Payment extends Model
 
     protected $casts = [
         'amount' => 'decimal:2',
+        'paid_amount' => 'decimal:2',
+        'change_amount' => 'decimal:2',
         'paid_at' => 'datetime',
     ];
 

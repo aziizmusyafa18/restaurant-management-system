@@ -11,11 +11,27 @@ use Illuminate\Support\Facades\DB;
 
 class OrderController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $orders = Order::with(['table', 'orderItems.menu', 'payment'])
             ->latest()
             ->get();
+
+        // Handle AJAX request for real-time updates
+        if ($request->ajax() || $request->get('ajax')) {
+            $lastId = $request->get('last_id', 0);
+
+            $newOrders = Order::with(['table', 'orderItems.menu', 'payment'])
+                ->where('id', '>', $lastId)
+                ->latest()
+                ->get();
+
+            return response()->json([
+                'newOrders' => $newOrders,
+                'count' => $newOrders->count()
+            ]);
+        }
+
         return view('orders.index', compact('orders'));
     }
 

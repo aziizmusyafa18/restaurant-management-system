@@ -175,9 +175,15 @@
 
         <ul class="nav flex-column mt-3">
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
-                    <i class="bi bi-speedometer2"></i> Dashboard
-                </a>
+                @if(auth()->user()->role === 'kasir')
+                    <a class="nav-link {{ request()->routeIs('kasir.dashboard') ? 'active' : '' }}" href="{{ route('kasir.dashboard') }}">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                @else
+                    <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                @endif
             </li>
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}" href="{{ route('admin.orders.index') }}">
@@ -189,6 +195,8 @@
                     <i class="bi bi-credit-card"></i> Pembayaran
                 </a>
             </li>
+
+            @if(auth()->user()->role === 'admin')
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">
                     <i class="bi bi-folder"></i> Kategori
@@ -199,16 +207,23 @@
                     <i class="bi bi-book"></i> Menu
                 </a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('admin.tables.*') ? 'active' : '' }}" href="{{ route('admin.tables.index') }}">
-                    <i class="bi bi-grid-3x3"></i> Meja
-                </a>
-            </li>
+            @endif
+
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}" href="{{ route('admin.reports.index') }}">
                     <i class="bi bi-file-earmark-text"></i> Laporan
                 </a>
             </li>
+
+            @if(auth()->user()->role === 'admin')
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 1rem 0.75rem;">
+
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
+                    <i class="bi bi-people"></i> Kelola User
+                </a>
+            </li>
+            @endif
 
             <hr style="border-color: rgba(255,255,255,0.1); margin: 1rem 0.75rem;">
 

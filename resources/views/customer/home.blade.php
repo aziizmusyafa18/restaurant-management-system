@@ -29,7 +29,7 @@
                 <i class="bi bi-star-fill me-2"></i>Restoran Terbaik 2024
             </span>
         </div>
-        <h1 class="hero-title animate-fade-in">Selamat Datang di RestoApp</h1>
+        <h1 class="hero-title animate-fade-in">Selamat Datang di Rodhena</h1>
         <p class="hero-subtitle animate-fade-in-delay">
             Nikmati Cita Rasa Autentik dengan Sentuhan Modern<br>
             Pengalaman Kuliner yang Tak Terlupakan Menanti Anda
@@ -78,9 +78,9 @@
             <div class="col-lg-6">
                 <div class="about-content">
                     <h5 class="section-subtitle">Tentang Kami</h5>
-                    <h2 class="section-title">Sejarah RestoApp</h2>
+                    <h2 class="section-title">Sejarah Rodhena</h2>
                     <p class="about-text">
-                        Didirikan pada tahun 2010, RestoApp telah menjadi destinasi kuliner favorit bagi ribuan pelanggan.
+                        Didirikan pada tahun 2010, Rodhena telah menjadi destinasi kuliner favorit bagi ribuan pelanggan.
                         Kami memulai perjalanan dari sebuah warung kecil dengan mimpi besar untuk menghadirkan cita rasa
                         autentik yang memadukan tradisi dan inovasi modern.
                     </p>

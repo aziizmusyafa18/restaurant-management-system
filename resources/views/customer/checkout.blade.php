@@ -103,17 +103,30 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label for="table_id" class="form-label">Pilih Meja <span class="text-danger">*</span></label>
-                                    <select class="form-select @error('table_id') is-invalid @enderror"
-                                            id="table_id" name="table_id" required>
-                                        <option value="">-- Pilih Meja --</option>
-                                        @foreach($tables as $table)
-                                            <option value="{{ $table->id }}">
-                                                Meja {{ $table->table_number }} ({{ $table->capacity }} orang)
-                                            </option>
-                                        @endforeach
+                                    <label for="table_number" class="form-label">Nomor Meja <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control @error('table_number') is-invalid @enderror"
+                                           id="table_number" name="table_number"
+                                           placeholder="Contoh: 1, 2, 3..."
+                                           min="1" required>
+                                    @error('table_number')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                    <small class="text-muted">
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        Silakan masukkan nomor meja yang tertera di meja Anda
+                                    </small>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label for="payment_method" class="form-label">Metode Pembayaran <span class="text-danger">*</span></label>
+                                    <select class="form-select @error('payment_method') is-invalid @enderror"
+                                            id="payment_method" name="payment_method" required>
+                                        <option value="">-- Pilih Metode Pembayaran --</option>
+                                        <option value="cash">💵 Tunai (Cash)</option>
+                                        <option value="card">💳 Kartu Debit/Kredit</option>
+                                        <option value="e-wallet">📱 E-Wallet (OVO, GoPay, Dana, dll)</option>
+                                        <option value="bank_transfer">🏦 Transfer Bank</option>
                                     </select>
-                                    @error('table_id')
+                                    @error('payment_method')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>

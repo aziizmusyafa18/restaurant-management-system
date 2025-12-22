@@ -58,22 +58,16 @@ class OrderController extends Controller
         $tax = $subtotal * 0.10;
         $total = $subtotal + $tax;
 
-        $tables = Table::where('status', 'available')->get();
-
-        // Check if there are available tables
-        if ($tables->isEmpty()) {
-            return redirect()->route('customer.menu')->with('error', 'Maaf, saat ini tidak ada meja yang tersedia. Silakan coba lagi nanti.');
-        }
-
-        return view('customer.checkout', compact('cartItems', 'subtotal', 'tax', 'total', 'tables'));
+        return view('customer.checkout', compact('cartItems', 'subtotal', 'tax', 'total'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'table_id' => 'required|exists:tables,id',
+            'table_number' => 'required|integer|min:1',
             'customer_name' => 'required|string|max:255',
             'customer_phone' => 'nullable|string|max:20',
+            'payment_method' => 'required|in:cash,card,e-wallet,bank_transfer',
             'notes' => 'nullable|string|max:500',
         ]);
 
@@ -83,17 +77,29 @@ class OrderController extends Controller
             return redirect()->route('customer.home')->with('error', 'Keranjang Anda kosong!');
         }
 
-        // Validate table is available
-        $table = Table::findOrFail($validated['table_id']);
-        if ($table->status !== 'available') {
-            return back()->with('error', 'Maaf, meja yang Anda pilih sudah tidak tersedia. Silakan pilih meja lain.')->withInput();
+        // Find or create table with the given table number
+        $table = Table::where('table_number', $validated['table_number'])->first();
+
+        if (!$table) {
+            // Create new table if not exists
+            $table = Table::create([
+                'table_number' => $validated['table_number'],
+                'capacity' => 4, // default capacity
+                'status' => 'occupied',
+            ]);
+        } else {
+            // Check if table is already occupied
+            if ($table->status === 'occupied') {
+                return back()->with('error', 'Maaf, meja nomor ' . $validated['table_number'] . ' sedang digunakan. Silakan pilih meja lain atau hubungi staff.')->withInput();
+            }
         }
 
         DB::beginTransaction();
         try {
             $order = Order::create([
-                'table_id' => $validated['table_id'],
+                'table_id' => $table->id,
                 'customer_name' => $validated['customer_name'],
+                'payment_method' => $validated['payment_method'],
                 'notes' => $validated['notes'] ?? null,
                 'status' => 'pending',
             ]);
@@ -127,8 +133,10 @@ class OrderController extends Controller
 
             $order->calculateTotal();
 
-            // Update table status to occupied
-            $table->update(['status' => 'occupied']);
+            // Update table status to occupied (if not already)
+            if ($table->status !== 'occupied') {
+                $table->update(['status' => 'occupied']);
+            }
 
             Session::forget('cart');
 

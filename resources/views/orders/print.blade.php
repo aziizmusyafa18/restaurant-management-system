@@ -192,10 +192,10 @@
     <div class="receipt">
         <!-- Header -->
         <div class="receipt-header">
-            <h1>RESTOAPP</h1>
-            <p>Jl. Kuliner No. 123, Jakarta Selatan</p>
+            <h1>PT. RODHENA</h1>
+            <p>PP HM AL MAHRUSIYAH III</p>
             <p>Telp: +62 812-3456-7890</p>
-            <p>Email: info@restoapp.com</p>
+            <p>Email: info@rodhena.com</p>
         </div>
 
         <!-- Order Info -->
@@ -296,9 +296,19 @@
                     <td>: {{ ucfirst(str_replace('_', ' ', $order->payment->payment_method)) }}</td>
                 </tr>
                 <tr>
-                    <td>Jumlah</td>
+                    <td>Total Tagihan</td>
                     <td>: Rp {{ number_format($order->payment->amount, 0, ',', '.') }}</td>
                 </tr>
+                @if($order->payment->paid_amount > 0)
+                <tr>
+                    <td>Uang Dibayar</td>
+                    <td>: Rp {{ number_format($order->payment->paid_amount, 0, ',', '.') }}</td>
+                </tr>
+                <tr>
+                    <td>Kembalian</td>
+                    <td>: Rp {{ number_format($order->payment->change_amount, 0, ',', '.') }}</td>
+                </tr>
+                @endif
                 <tr>
                     <td>Status</td>
                     <td>: LUNAS</td>

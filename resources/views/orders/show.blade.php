@@ -13,7 +13,7 @@
                         <i class="bi bi-printer me-1"></i>Print
                     </a>
                     @if(!$order->payment && $order->status !== 'cancelled')
-                        <a href="{{ route('payments.create', ['order' => $order->id]) }}" class="btn btn-success btn-sm">
+                        <a href="{{ route('admin.payments.create', ['order' => $order->id]) }}" class="btn btn-success btn-sm">
                             <i class="bi bi-credit-card me-1"></i>Proses Pembayaran
                         </a>
                     @endif
